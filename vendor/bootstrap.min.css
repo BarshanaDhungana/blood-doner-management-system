@@ -1,0 +1,6 @@
+/* Placeholder bootstrap stylesheet — replace with real Bootstrap for production */
+@import url('https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css');
+
+/* Minimal overrides for local layout */
+html,body{height:100%;}
+.container{max-width:1200px}

@@ -1,0 +1,98 @@
+/* Theme and layout */
+:root{
+  --brand:#d32f2f; /* dashboard red */
+  --muted:#6c757d;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+}
+html,body{height:100%;}
+body{background:var(--bg); font-family:Inter,Segoe UI,Roboto,Arial,sans-serif; color:#333;}
+.container, .container-fluid{max-width:1200px}
+
+/* Sidebar */
+.wrapper{display:flex;}
+.sidebar{width:220px; background:#2f3640; height:100vh; position:fixed; padding-top:18px; box-shadow:2px 0 6px rgba(0,0,0,0.06);}
+.sidebar ul{list-style:none; margin:0; padding:0;}
+.sidebar ul li{padding:12px 16px;}
+.sidebar ul li a{color:#dfe4ee; text-decoration:none; display:block; font-weight:500}
+.sidebar ul li a .fas{width:20px}
+.sidebar ul li a:hover{background:#404953; color:#fff; border-radius:6px;}
+
+/* Sidebar brand */
+.sidebar .brand{font-size:1.25rem; font-weight:700; background:var(--brand);}
+.sidebar .brand .navbar-brand{color:#fff; text-decoration:none}
+.sidebar ul li.active a{background:rgba(255,255,255,0.06); color:#fff}
+
+/* Main */
+.main_content{margin-left:220px; padding:28px; min-height:calc(100vh - 56px);}
+
+/* Full-width dashboard variant (no sidebar) */
+.main_content.main_full{margin-left:0; padding:32px; max-width:100%;}
+.card{border-radius:8px; box-shadow:0 6px 18px rgba(31,45,61,0.06);}
+.card .card-body{padding:18px}
+
+/* Tables */
+.table{background:transparent}
+.table thead th{background:transparent; color:var(--muted); font-weight:600}
+.table tbody tr:hover{background:#fff}
+
+/* Forms & buttons */
+.form-control{border-radius:6px}
+.btn-primary{background:var(--brand); border-color:var(--brand)}
+.btn-danger{background:#e55353;border-color:#e55353}
+
+/* Make primary dashboard elements red */
+.navbar, .navbar.navbar-light, .navbar.navbar-expand-lg{background:var(--brand) !important}
+.navbar .nav-link, .navbar .navbar-brand{color:#fff !important}
+.dashboard-cards .card-icon{background:var(--brand); color:#fff}
+
+/* small helpers */
+.label{display:inline-block;padding:6px 10px;color:#fff;border-radius:18px;font-weight:600;font-size:0.9rem;min-width:80px;text-align:center}
+/* Status badges: approved=green, rejected=red, pending=yellow */
+.pending{background:#ffc107; color:#222}
+.approved{background:#4CAF50}
+.rejected{background:#e53935}
+
+/* Profile tweaks */
+.profile-img{width:140px;height:140px;object-fit:cover;border-radius:50%;box-shadow:0 6px 18px rgba(31,45,61,0.08)}
+.profile-card .card-body{text-align:center}
+.btn-block{display:block;width:100%}
+
+/* Table helpers for patient request history */
+.table th, .table td{vertical-align:middle}
+.table thead th:nth-child(2){width:50%} /* Reason */
+.table thead th:nth-child(3){width:12%} /* Blood Group */
+.table thead th:nth-child(4){width:8%}  /* Unit */
+.table thead th:nth-child(5){width:15%} /* Date */
+.table thead th:nth-child(6){width:15%} /* Status */
+
+/* Responsive */
+@media (max-width: 768px){
+  .sidebar{position:relative; width:100%; height:auto}
+  .main_content{margin-left:0; padding:18px}
+}
+
+/* Dashboard cards */
+.dashboard-cards .card{border:0}
+.card-icon{width:68px;height:68px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.dashboard-cards .card-body h5{font-weight:600}
+.dashboard-cards .card-body p{font-weight:700}
+.main_content h2{font-weight:700}
+
+@media (max-width: 576px){
+  .card-icon{width:56px;height:56px}
+}
+
+/* Signup page styles (centered white card on brand background) */
+.signup-hero{background:var(--brand);display:flex;align-items:center;justify-content:center;min-height:70vh;padding:48px 20px}
+.signup-card{background:#fff;max-width:720px;width:100%;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,0.12);padding:28px}
+.signup-title{text-align:center;margin-bottom:18px;font-weight:700;color:var(--brand);}
+.signup-sub{color:#666;margin-bottom:18px;text-align:center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1 / -1}
+.btn-register{background:var(--brand);border-color:var(--brand);color:#fff;padding:12px 18px;font-weight:700;border-radius:6px}
+.signup-card .form-control{border-radius:6px}
+
+@media (max-width: 768px){
+  .form-grid{grid-template-columns:1fr}
+}
